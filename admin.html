@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم مس صابرين</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://jsdelivr.net"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:#f1f5f9;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,0.08)}
+h1{color:#1B2A4A;margin-bottom:20px;text-align:center}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:right}
+th{background:#1B2A4A;color:#F4B41A}
+.wa-link{background:#25D366;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9rem;display:inline-block}
+.del-btn{background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="container" id="dashboard" style="display:none">
+<h1>📋 قائمة الطلاب المسجلين - مس صابرين</h1>
+<a href="index.html" style="color:#1B2A4A;font-weight:700;text-decoration:none">← العودة للموقع الرئيسي</a>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>اسم الطالب</th><th>المرحلة</th><th>رقم الهاتف</th><th>إجراءات</th></tr>
+</thead>
+<tbody id="studentsList"></tbody>
+</table>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_KEY = 'sb_publishable_eX79elHGvaE2wA2UiOB35g_rhQIiFyA';
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const pass = prompt("أدخل كلمة مرور لوحة التحكم:");
+if (pass === "1234") {
+document.getElementById('dashboard').style.display = 'block';
+loadStudents();
+} else {
+alert("كلمة المرور غير صحيحة!");
+window.location.href = "index.html";
+}
+
+async function loadStudents() {
+const { data, error } = await _supabase.from('bookings').select('*').order('id', { ascending: false });
+const tbody = document.getElementById('studentsList');
+tbody.innerHTML = '';
+if (!data || data.length === 0) {
+tbody.innerHTML = '<tr><td colspan="4" style="text-align:center">لا يوجد طلاب مسجلون حتى الآن</td></tr>';
+return;
+}
+data.forEach(s => {
+const cleanPhone = s.phone.startsWith('0') ? '2' + s.phone : s.phone;
+tbody.innerHTML += `
+<tr>
+<td><strong>${s.student_name}</strong></td>
+<td>${s.grade}</td>
+<td>${s.phone}</td>
+<td>
+<a href="https://wa.me{cleanPhone}" target="_blank" class="wa-link">واتساب</a>
+<button onclick="deleteStudent(${s.id})" class="del-btn">حذف</button>
+</td>
+</tr>`;
+});
+}
+
+async function deleteStudent(id) {
+if(confirm("هل تريد حذف هذا الطالب؟")) {
+await _supabase.from('bookings').delete().eq('id', id);
+loadStudents();
+}
+}
+</script>
+</body>
+</html>
