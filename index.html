@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مس صابرين سلامة | Ms. Sabreen 
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://jsdelivr.net"></script>
+<title>مس صابرين سلامة | Ms. Sabreen Salama</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#f8fafc;color:#1e293b;line-height:1.6}
 header{background:#1B2A4A;color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{color:#F4B41A;font-size:1.3rem;font-weight:800;text-decoration:none}
-nav a{color:#fff;text-decoration:none;margin-right:15px;font-weight:700}
-.hero{background:linear-gradient(135deg,#131f38,#1B2A4A,#263c69);color:#fff;text-align:center;padding:60px 5%}
+.logo{color:#F4B41A;font-size:1.25rem;font-weight:800;text-decoration:none}
+nav button,nav a{background:none;border:none;color:#fff;text-decoration:none;margin-right:12px;font-weight:700;font-size:1rem;cursor:pointer}
+.hero{background:linear-gradient(135deg,#131f38,#1B2A4A,#263c69);color:#fff;text-align:center;padding:55px 5%}
 .badge{display:inline-block;border:1px solid #F4B41A;color:#F4B41A;padding:5px 15px;border-radius:30px;margin-bottom:15px;font-weight:700}
-.hero h1{font-size:2.4rem;font-weight:800;margin-bottom:5px}
-.hero h2{color:#F4B41A;font-size:1.4rem;margin-bottom:15px}
+.hero h1{font-size:2.3rem;font-weight:800;margin-bottom:5px}
+.hero h2{color:#F4B41A;font-size:1.35rem;margin-bottom:15px}
 .stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .stat{background:rgba(255,255,255,0.1);border:1px solid #F4B41A;padding:10px 20px;border-radius:12px}
 .stat strong{display:block;color:#F4B41A;font-size:1.3rem}
-.btn{display:inline-block;padding:14px 26px;border-radius:12px;text-decoration:none;font-weight:800;font-size:1.1rem;margin:5px;border:none;cursor:pointer}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:800;font-size:1.05rem;margin:5px;border:none;cursor:pointer}
 .btn-wa{background:#25D366;color:#fff}
 .btn-gold{background:#F4B41A;color:#1B2A4A}
-section{padding:50px 5%;max-width:1100px;margin:auto}
-.title{text-align:center;font-size:1.9rem;color:#1B2A4A;font-weight:800;margin-bottom:30px}
-.card{background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.06);margin-bottom:20px;border-bottom:4px solid #F4B41A}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card h3{color:#1B2A4A;margin-bottom:10px;font-size:1.3rem}
-.form-box{max-width:550px;margin:auto;background:#fff;padding:30px;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,0.08);border-top:5px solid #1B2A4A}
+section{padding:45px 5%;max-width:1100px;margin:auto}
+.title{text-align:center;font-size:1.8rem;color:#1B2A4A;font-weight:800;margin-bottom:25px}
+.card{background:#fff;padding:22px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.06);margin-bottom:15px;border-bottom:4px solid #F4B41A}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.form-box{max-width:500px;margin:auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,0.08);border-top:5px solid #1B2A4A}
 .form-group{margin-bottom:15px}
 .form-group label{display:block;font-weight:700;margin-bottom:5px;color:#1B2A4A}
 .form-group input,.form-group select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem}
-.reviews{background:#1B2A4A;color:#fff;max-width:100%;padding:50px 5%}
-.reviews .title{color:#fff}
-.rev-card{background:rgba(255,255,255,0.08);padding:20px;border-radius:15px}
-.stars{color:#F4B41A;font-size:1.2rem;margin-bottom:8px}
-footer{background:#111b30;color:#94a3b8;text-align:center;padding:20px}
+table{width:100%;border-collapse:collapse;margin-top:15px;background:#fff}
+th,td{padding:12px;border:1px solid #e2e8f0;text-align:right}
+th{background:#1B2A4A;color:#F4B41A}
+footer{background:#111b30;color:#94a3b8;text-align:center;padding:20px;margin-top:30px}
 </style>
 </head>
 <body>
@@ -45,11 +41,11 @@ footer{background:#111b30;color:#94a3b8;text-align:center;padding:20px}
 <nav>
 <a href="#stages">المراحل</a>
 <a href="#booking">احجز مكانك</a>
-<a href="#reviews">الآراء</a>
-<a href="admin.html" style="color:#F4B41A">🔒 لوحة المعلمة</a>
+<button onclick="openAdmin()" style="color:#F4B41A">🔒 لوحة المعلمة</button>
 </nav>
 </header>
 
+<div id="studentView">
 <div class="hero">
 <div class="badge">✨ معلمة لغة إنجليزية معتمدة</div>
 <h1>مس صابرين سلامة</h1>
@@ -76,80 +72,74 @@ footer{background:#111b30;color:#94a3b8;text-align:center;padding:20px}
 <h2 class="title">استمارة حجز الطلاب</h2>
 <div class="form-box">
 <form id="bookingForm">
-<div class="form-group">
-<label>اسم الطالب بالكامل</label>
-<input type="text" id="student_name" required placeholder="اكتب اسمك هنا...">
+<div class="form-group"><label>اسم الطالب بالكامل</label><input type="text" id="student_name" required placeholder="اكتب اسمك هنا..."></div>
+<div class="form-group"><label>المرحلة الدراسية</label>
+<select id="grade"><option>مرحلة التأسيس</option><option>المرحلة الإعدادية</option><option>المرحلة الثانوية</option></select>
 </div>
-<div class="form-group">
-<label>المرحلة الدراسية</label>
-<select id="grade" required>
-<option value="مرحلة التأسيس">مرحلة التأسيس</option>
-<option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
-<option value="المرحلة الثانوية">المرحلة الثانوية</option>
-</select>
-</div>
-<div class="form-group">
-<label>رقم الهاتف (واتساب)</label>
-<input type="tel" id="phone" required placeholder="مثال: 01012345678">
-</div>
+<div class="form-group"><label>رقم الهاتف (واتساب)</label><input type="tel" id="phone" required placeholder="مثال: 01012345678"></div>
 <button type="submit" class="btn btn-gold" style="width:100%" id="submitBtn">✅ إرسال طلب الحجز</button>
 <p id="msg" style="text-align:center;margin-top:15px;font-weight:700"></p>
 </form>
 </div>
 </section>
+</div>
 
-<div id="reviews" class="reviews">
-<h2 class="title">آراء الطلاب وأولياء الأمور</h2>
-<div class="grid" style="max-width:1100px;margin:auto">
-<div class="rev-card">
-<div class="stars">★★★★★</div>
-<p>"شرح مس صابرين بسيط جداً وبقيت أقفل الامتحانات بعد ما كنت بخاف من الإنجليزي."</p>
-<strong style="color:#F4B41A">- سارة محمود (إعدادي)</strong>
+<section id="adminView" style="display:none">
+<h2 class="title">📋 قائمة الطلاب المسجلين</h2>
+<button onclick="closeAdmin()" class="btn btn-gold" style="margin-bottom:15px">← العودة للموقع</button>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>الاسم</th><th>المرحلة</th><th>الهاتف</th><th>تواصل</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
 </div>
-<div class="rev-card">
-<div class="stars">★★★★★</div>
-<p>"أفضل معلمة لغة إنجليزية، متابعة مستمرة ومذكرات منظمة تغنيك عن أي مصادر تانية."</p>
-<strong style="color:#F4B41A">- أحمد طارق (ثانوي)</strong>
-</div>
-<div class="rev-card">
-<div class="stars">★★★★★</div>
-<p>"ابني اتحسن مستواه في القراءة والنطق بشكل ملحوظ من أول شهر في كورس التأسيس."</p>
-<strong style="color:#F4B41A">- ولي أمر (تأسيس)</strong>
-</div>
-</div>
-</div>
+</section>
 
 <footer><p>جميع الحقوق محفوظة © 2026 - مس صابرين سلامة</p></footer>
 
 <script>
-const SUPABASE_URL = 'https://supabase.co';
-const SUPABASE_KEY = 'sb_publishable_eX79elHGvaE2wA2UiOB35g_rhQIiFyA';
-const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const URL = 'https://supabase.co';
+const KEY = 'sb_publishable_eX79elHGvaE2wA2UiOB35g_rhQIiFyA';
+const HEADERS = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'};
 
-document.getElementById('bookingForm').addEventListener('submit', async function(e) {
-e.preventDefault();
-const btn = document.getElementById('submitBtn');
-const msg = document.getElementById('msg');
-btn.disabled = true;
-btn.innerText = 'جاري التسجيل...';
+document.getElementById('bookingForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('msg');
+  btn.disabled = true; btn.innerText = 'جاري الإرسال...';
+  const res = await fetch(URL, {
+    method: 'POST', headers: HEADERS,
+    body: JSON.stringify({
+      student_name: document.getElementById('student_name').value,
+      grade: document.getElementById('grade').value,
+      phone: document.getElementById('phone').value
+    })
+  });
+  if(res.ok){
+    msg.style.color = 'green'; msg.innerText = '🎉 تم تسجيل حجزك بنجاح!';
+    document.getElementById('bookingForm').reset();
+  } else {
+    msg.style.color = 'red'; msg.innerText = 'حدث خطأ، حاول مرة أخرى.';
+  }
+  btn.disabled = false; btn.innerText = '✅ إرسال طلب الحجز';
+};
 
-const { error } = await _supabase.from('bookings').insert([{
-student_name: document.getElementById('student_name').value,
-grade: document.getElementById('grade').value,
-phone: document.getElementById('phone').value
-}]);
-
-if (error) {
-msg.style.color = 'red';
-msg.innerText = 'حدث خطأ: ' + error.message;
-} else {
-msg.style.color = 'green';
-msg.innerText = '🎉 تم تسجيل طلبك بنجاح! ستتواصل معك مس صابرين قريباً.';
-document.getElementById('bookingForm').reset();
+async function openAdmin(){
+  if(prompt('أدخل كلمة مرور المعلمة:') !== '1234') return alert('كلمة المرور خطأ');
+  document.getElementById('studentView').style.display = 'none';
+  document.getElementById('adminView').style.display = 'block';
+  const res = await fetch(URL + '?select=*&order=id.desc', {headers: HEADERS});
+  const data = await res.json();
+  document.getElementById('list').innerHTML = data.map(s => `
+    <tr>
+      <td><b>${s.student_name}</b></td><td>${s.grade}</td><td>${s.phone}</td>
+      <td><a href="https://wa.me{s.phone.startsWith('0')?'2'+s.phone:s.phone}" target="_blank" class="btn-wa" style="padding:5px 10px;border-radius:6px;text-decoration:none">واتساب</a></td>
+    </tr>`).join('') || '<tr><td colspan="4">لا يوجد طلاب بعد</td></tr>';
 }
-btn.disabled = false;
-btn.innerText = '✅ إرسال طلب الحجز';
-});
+function closeAdmin(){
+  document.getElementById('adminView').style.display = 'none';
+  document.getElementById('studentView').style.display = 'block';
+}
 </script>
 </body>
 </html>
